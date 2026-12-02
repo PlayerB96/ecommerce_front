@@ -7,7 +7,8 @@ import {
   productSchema,
   sitemapEntrySchema,
 } from "@/entities/product";
-import { mockCategories, mockProducts } from "@/mocks/catalog";
+import { mockCategories } from "@/mocks/catalog";
+import { catalogProducts } from "@/mocks/catalogVariants";
 import type { CatalogAdapter } from "@/features/catalog/api/types";
 import { z } from "zod";
 
@@ -26,21 +27,21 @@ export const mockCatalogAdapter: CatalogAdapter = {
   },
 
   async listProductsByCategorySlug(slug) {
-    const list = mockProducts.filter((p) => p.category.slug === slug);
+    const list = catalogProducts.filter((p) => p.category.slug === slug);
     return productListSchema.parse(list);
   },
 
   async listAllProducts() {
-    return productListSchema.parse(mockProducts);
+    return productListSchema.parse(catalogProducts);
   },
 
   async getProductBySlug(slug) {
-    const found = mockProducts.find((p) => p.slug === slug) ?? null;
+    const found = catalogProducts.find((p) => p.slug === slug) ?? null;
     return found ? productSchema.parse(found) : null;
   },
 
   async listFeaturedProducts(limit = 4) {
-    return productListSchema.parse(mockProducts.slice(0, limit));
+    return productListSchema.parse(catalogProducts.slice(0, limit));
   },
 
   async listSitemapEntries() {
@@ -55,7 +56,7 @@ export const mockCatalogAdapter: CatalogAdapter = {
       priority: 0.8,
     }));
 
-    const productEntries = mockProducts.map((p) => ({
+    const productEntries = catalogProducts.map((p) => ({
       urlPath: `/producto/${p.slug}`,
       lastModified: p.updatedAt,
       changeFrequency: "weekly" as const,

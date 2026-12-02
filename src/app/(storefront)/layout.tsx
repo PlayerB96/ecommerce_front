@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/app/(storefront)/_components/SiteFooter";
 import { SiteHeader } from "@/app/(storefront)/_components/SiteHeader";
+import { WhatsAppFloat } from "@/app/(storefront)/_components/WhatsAppFloat";
 
 export default function StorefrontLayout({
   children,
@@ -11,6 +12,7 @@ export default function StorefrontLayout({
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <SiteFooter />
+      <WhatsAppFloat phone="51XXXXXXXXX" />
     </>
   );
 }

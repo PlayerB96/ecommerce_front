@@ -166,4 +166,50 @@ export const mockProducts: Product[] = [
     sku: "BOT-CUE-06",
     updatedAt: "2026-11-08T08:00:00.000Z",
   },
+  {
+    id: "prod-7",
+    slug: "zapatillas-urbanas-rojas",
+    name: "Zapatillas urbanas rojas",
+    shortDescription: "Suela liviana, plantilla acolchada, uso diario.",
+    description:
+      "Zapatillas urbanas de cuero sintético blanco con suela de goma. Cómodas para caminar todo el día. Limpiar con paño húmedo.",
+    price: 229,
+    currency: "PEN",
+    availability: "InStock",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80",
+        alt: "Zapatillas urbanas blancas y rojas",
+        width: 800,
+        height: 800,
+      },
+    ],
+    category: hombre,
+    brand: "La Número 1",
+    sku: "ZAP-URB-07",
+    updatedAt: "2026-11-12T11:00:00.000Z",
+  },
+  {
+    id: "prod-8",
+    slug: "polo-algodon-clasico",
+    name: "Polo de algodón clásico",
+    shortDescription: "Corte regular, 100% algodón peinado, ideal para el día a día.",
+    description:
+      "Polo de algodón peinado con cuello rib y acabado suave. Perfecto para looks casuales. Disponible en tallas S a XL. Lavable en máquina.",
+    price: 89,
+    currency: "PEN",
+    availability: "InStock",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80",
+        alt: "Polo de algodón blanco clásico",
+        width: 800,
+        height: 800,
+      },
+    ],
+    category: hombre,
+    brand: "La Número 1",
+    sku: "POL-ALG-01",
+    updatedAt: "2026-11-01T10:00:00.000Z",
+  }
 ];

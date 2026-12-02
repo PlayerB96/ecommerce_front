@@ -30,7 +30,10 @@
   --font-sans: var(--font-brand-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-brand-serif), ui-serif, Georgia, serif;
 }
-
+html,
+body {
+  overflow-x: clip;
+}
 body {
   background: var(--brand-white);
   color: var(--brand-black);
