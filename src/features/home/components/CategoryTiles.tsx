@@ -25,14 +25,14 @@ export function CategoryTiles({ categories, images }: CategoryTilesProps) {
               <li key={category.id}>
                 <Link
                   href={`/categoria/${category.slug}`}
-                  className="group relative block aspect-[4/5] overflow-hidden bg-brand-black/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+                  className="group relative block aspect-[4/3] overflow-hidden bg-brand-black/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
                 >
                   <Image
                     src={image.imageUrl}
                     alt={image.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                    className="object-center transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                   <div
                     className="absolute inset-0 bg-linear-to-t from-brand-black/60 to-transparent"

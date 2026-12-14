@@ -14,17 +14,17 @@ export const mockCampaigns: CampaignCard[] = [
     title: "Hombre",
     href: "/categoria/hombre",
     imageUrl:
-      "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=900&q=80",
+      "https://www.lanumero1.com.pe/cdn/shop/files/SESION_10.0605457.jpg",
     imageAlt: "Look hombre con camisa y pantalón",
     badge: "OFERTA | -40% DSCTO.",
   },
   {
     id: "camp-2",
-    title: "Calzado",
-    href: "/categoria/calzado",
+    title: "Mujer talla grande",
+    href: "/categoria/mujer-talla-grande",
     imageUrl:
-      "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=900&q=80",
-    imageAlt: "Calzado y zapatillas en exhibición",
+      "https://www.lanumero1.com.pe/cdn/shop/files/SESION_10.0605891.jpg",
+    imageAlt: "Look mujer con vestido talla grande",
     badge: "OFERTA | -40% DSCTO.",
   },
   {
@@ -32,8 +32,26 @@ export const mockCampaigns: CampaignCard[] = [
     title: "Mujer",
     href: "/categoria/mujer",
     imageUrl:
-      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=80",
+      "https://www.lanumero1.com.pe/cdn/shop/files/SESION_10.0605633.jpg",
     imageAlt: "Look mujer con vestido",
+    badge: "OFERTA | -30% DSCTO.",
+  },
+  {
+    id: "camp-4",
+    title: "Niños",
+    href: "/categoria/ninos",
+    imageUrl:
+      "https://www.lanumero1.com.pe/cdn/shop/products/Sesion-sin-titulo18097.jpg",
+    imageAlt: "Look niño con polo y short",
+    badge: "OFERTA | -40% DSCTO.",
+  },
+  {
+    id: "camp-5",
+    title: "Niñas",
+    href: "/categoria/ninas",
+    imageUrl:
+      "https://www.lanumero1.com.pe/cdn/shop/files/SESION_10.0605768.jpg",
+    imageAlt: "Look niña con vestido",
     badge: "OFERTA | -40% DSCTO.",
   },
 ];

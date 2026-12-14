@@ -33,6 +33,16 @@ export type HeroSlide = {
   
   export const heroSlides: HeroSlide[] = [
     {
+      id: "hero-novedades",
+      title: "Novedades de temporada",
+      subtitle: "Prendas, calzado y accesorios. Precios en soles y compra segura.",
+      ctaLabel: "Ver novedades",
+      href: "/",
+      imageUrl:
+        "https://www.lanumero1.com.pe/cdn/shop/files/Nuevo-estilo-banners-web-diciembre_jpg.jpg",
+      imageAlt: "Selección de moda de la nueva temporada",
+    },
+    {
       id: "hero-envio",
       title: "Compra online con envío a todo el Perú",
       subtitle: "Prendas, calzado y accesorios. Precios en soles y compra segura.",
@@ -68,25 +78,37 @@ export type HeroSlide = {
   export const categoryImages: Record<string, CategoryImage> = {
     hombre: {
       imageUrl:
-        "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=900&q=80",
+        "https://www.lanumero1.com.pe/cdn/shop/files/todo-para-hombre.jpg",
       imageAlt: "Camisa Oxford slim azul claro",
     },
     mujer: {
       imageUrl:
-        "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=900&q=80",
+        "https://www.lanumero1.com.pe/cdn/shop/files/todo-para-mujer.jpg",
       imageAlt: "Blusa de seda lisa blanca",
     },
-    calzado: {
+    "mujer-talla-grande": {
       imageUrl:
-        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=80",
+        "https://www.lanumero1.com.pe/cdn/shop/files/todo-para-mujer-talla-grande.jpg",
       imageAlt: "Zapatillas urbanas blancas y rojas",
+    },
+    ninos: {
+      imageUrl:
+        "https://www.lanumero1.com.pe/cdn/shop/files/todo-para-nino_jpg.jpg",
+      imageAlt: "Ropa infantil colorida",
+    },
+    ninas: {
+      imageUrl:
+        "https://www.lanumero1.com.pe/cdn/shop/files/todo-para-nina_jpg.jpg",
+      imageAlt: "Ropa infantil colorida",
     },
   };
   
   export const productTabs: ProductTab[] = [
     { id: "para-el", label: "Para él", categorySlug: "hombre" },
     { id: "para-ella", label: "Para ella", categorySlug: "mujer" },
-    { id: "calzado", label: "Calzado", categorySlug: "calzado" },
+    { id: "mujer-talla-grande", label: "Mujer talla grande", categorySlug: "mujer-talla-grande" },
+    { id: "ninos", label: "Niños", categorySlug: "ninos" },
+    { id: "ninas", label: "Niñas", categorySlug: "ninas" },
   ];
   
   /** Textos provisionales: confirmar con marketing antes de publicar. */

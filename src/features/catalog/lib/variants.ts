@@ -40,3 +40,23 @@ export function getDiscountPercent(product: Product): number | null {
 export function isLowStock(variant: ProductVariant): boolean {
   return variant.stock > 0 && variant.stock <= LOW_STOCK_THRESHOLD;
 }
+
+export type AvailabilityState = "soldOut" | "preorder" | "low" | "inStock";
+
+/**
+ * Texto de disponibilidad para el detalle. Se deriva del stock de las variantes
+ * y no solo de product.availability, que puede venir desactualizado.
+ */
+export function getAvailability(
+  product: Product,
+  variant?: ProductVariant | null,
+): { state: AvailabilityState; label: string } {
+  if (isSoldOut(product)) return { state: "soldOut", label: "Agotado" };
+  if (product.availability === "PreOrder") {
+    return { state: "preorder", label: "Preventa" };
+  }
+  if (variant && isLowStock(variant)) {
+    return { state: "low", label: `Pocas unidades: quedan ${variant.stock}` };
+  }
+  return { state: "inStock", label: "Disponible" };
+}
