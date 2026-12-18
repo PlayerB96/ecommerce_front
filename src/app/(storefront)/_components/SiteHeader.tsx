@@ -1,5 +1,6 @@
 import { SiteHeaderChrome } from "@/app/(storefront)/_components/SiteHeaderChrome";
 import { SiteHeaderLogo } from "@/app/(storefront)/_components/SiteHeaderLogo";
+import { HeaderCartButton } from "@/features/cart/HeaderCartButton";
 import { listCategories } from "@/features/catalog/api";
 import { SITE_MAX_WIDTH } from "@/shared/ui/siteContainer";
 import Link from "next/link";
@@ -36,27 +37,6 @@ function UserIcon({ className }: { className?: string }) {
     >
       <circle cx="12" cy="8" r="3.5" />
       <path d="M5 19c1.5-3.5 4-5 7-5s5.5 1.5 7 5" />
-    </svg>
-  );
-}
-
-function CartIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <circle cx="9" cy="20" r="1.25" fill="currentColor" stroke="none" />
-      <circle cx="18" cy="20" r="1.25" fill="currentColor" stroke="none" />
-      <path d="M2.5 3h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h9.6a1.5 1.5 0 0 0 1.45-1.1L21 7H6.2" />
     </svg>
   );
 }
@@ -161,13 +141,7 @@ export async function SiteHeader() {
             >
               <UserIcon />
             </Link>
-            <Link
-              href="/carrito"
-              className="text-current hover:text-brand-orange"
-              aria-label="Carrito"
-            >
-              <CartIcon />
-            </Link>
+            <HeaderCartButton />
           </div>
         </div>
       </div>

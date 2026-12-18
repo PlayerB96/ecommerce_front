@@ -1,10 +1,9 @@
 "use client";
 
 import type { Product } from "@/entities/product";
-import { addToCart } from "@/features/cart/addToCart";
+import { useCart } from "@/features/cart/CartContext";
 import { getAvailability, isSoldOut } from "@/features/catalog/lib/variants";
 import { Price } from "@/shared/ui/Price";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type ProductPurchaseProps = {
@@ -17,7 +16,7 @@ const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange";
 
 const chipClass =
-  "flex h-11 min-w-11 items-center justify-center border border-brand-black/25 px-3 font-sans text-sm font-medium text-brand-black transition-colors hover:border-brand-black peer-checked:border-brand-black peer-checked:bg-brand-black peer-checked:text-brand-white peer-disabled:cursor-not-allowed peer-disabled:border-brand-black/10 peer-disabled:text-brand-black/30 peer-disabled:line-through peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-orange";
+  "flex h-11 min-w-11 items-center justify-center rounded-lg border border-brand-black/20 px-3 font-sans text-sm font-medium text-brand-black transition-colors duration-200 hover:border-brand-black/45 hover:bg-brand-black/[0.03] peer-checked:border-brand-black peer-checked:bg-brand-black peer-checked:text-brand-white peer-disabled:cursor-not-allowed peer-disabled:border-brand-black/10 peer-disabled:bg-transparent peer-disabled:text-brand-black/30 peer-disabled:line-through peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-orange";
 
 const markerColor = {
   soldOut: "bg-brand-black/40",
@@ -27,6 +26,7 @@ const markerColor = {
 } as const;
 
 export function ProductPurchase({ product }: ProductPurchaseProps) {
+  const { addItem } = useCart();
   const variants = product.variants ?? [];
   const hasVariants = variants.length > 0;
   const colors = Array.from(
@@ -78,7 +78,7 @@ export function ProductPurchase({ product }: ProductPurchaseProps) {
     setStatus("idle");
   }
 
-  async function handleAdd() {
+  function handleAdd() {
     if (blocked || status === "adding") return;
     if (hasVariants && !selected) {
       setNeedsChoice(true);
@@ -92,9 +92,18 @@ export function ProductPurchase({ product }: ProductPurchaseProps) {
     }
     setStatus("adding");
     try {
-      await addToCart({
+      const variantId = selected?.id ?? product.sku ?? product.id;
+      addItem({
         productId: product.id,
-        variantId: selected?.id ?? product.sku ?? product.id,
+        variantId,
+        slug: product.slug,
+        name: product.name,
+        unitPrice: product.price,
+        compareAtPrice: product.compareAtPrice,
+        currency: product.currency,
+        imageUrl: product.images[0]?.url,
+        size: selected?.size,
+        color: selected?.color ?? color ?? undefined,
         quantity: 1,
       });
       setStatus("added");
@@ -116,7 +125,7 @@ export function ProductPurchase({ product }: ProductPurchaseProps) {
             : "Agregar al carrito";
 
   const buttonClass =
-    "bg-brand-orange px-6 py-3.5 font-sans text-sm font-semibold text-brand-black transition-colors hover:bg-brand-black hover:text-brand-white disabled:cursor-not-allowed disabled:bg-brand-black/10 disabled:text-brand-black/50 " +
+    "rounded-xl bg-brand-orange px-6 py-3.5 font-sans text-sm font-semibold text-brand-black transition-colors duration-200 hover:bg-brand-orange/85 disabled:cursor-not-allowed disabled:bg-brand-black/10 disabled:text-brand-black/50 " +
     focusRing;
 
   const showBar = !ctaVisible && !blocked;
@@ -184,7 +193,7 @@ export function ProductPurchase({ product }: ProductPurchaseProps) {
       ) : null}
 
       <p role="status" className="flex items-center gap-2 font-sans text-sm text-brand-black">
-        <span className={`h-2 w-2 ${markerColor[availability.state]}`} aria-hidden />
+        <span className={`h-2 w-2 rounded-full ${markerColor[availability.state]}`} aria-hidden />
         {availability.label}
       </p>
 
@@ -192,14 +201,6 @@ export function ProductPurchase({ product }: ProductPurchaseProps) {
         <button type="button" onClick={handleAdd} disabled={blocked || status === "adding"} className={`w-full ${buttonClass}`}>
           {label}
         </button>
-        {status === "added" ? (
-          <Link
-            href="/carrito"
-            className={`text-center font-sans text-sm font-medium text-brand-black underline underline-offset-4 hover:text-brand-orange ${focusRing}`}
-          >
-            Ver carrito
-          </Link>
-        ) : null}
       </div>
 
       {showBar ? (

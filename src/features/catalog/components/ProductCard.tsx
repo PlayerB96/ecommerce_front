@@ -65,8 +65,7 @@ export function ProductCard({
         {showQuickAdd ? (
           <div className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-brand-white/95 p-3 transition-transform motion-reduce:transition-none md:block md:group-focus-within:translate-y-0 md:group-hover:translate-y-0">
             <QuickAdd
-              productId={product.id}
-              productName={product.name}
+              product={product}
               variants={product.variants ?? []}
               mode={mode as "single" | "sizes"}
             />
