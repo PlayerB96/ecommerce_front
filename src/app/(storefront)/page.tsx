@@ -1,6 +1,5 @@
-import { listAllProducts, listCategories } from "@/features/catalog/api";
+import { listAllProducts } from "@/features/catalog/api";
 import { CampaignStrip } from "@/features/campaigns/components/CampaignStrip";
-import { CategoryTiles } from "@/features/home/components/CategoryTiles";
 import { HeroCarousel } from "@/features/home/components/HeroCarousel";
 import { NewsletterSignup } from "@/features/home/components/NewsletterSignup";
 import { ProductTabsRail } from "@/features/home/components/ProductTabsRail";
@@ -13,7 +12,6 @@ import {
 } from "@/features/seo/jsonLd";
 import { mockCampaigns } from "@/mocks/campaigns";
 import {
-  categoryImages,
   heroSlides,
   productTabs,
   serviceHighlights,
@@ -25,10 +23,7 @@ export const revalidate = 3600;
 export const metadata = buildHomeMetadata();
 
 export default async function HomePage() {
-  const [categories, products] = await Promise.all([
-    listCategories(),
-    listAllProducts(),
-  ]);
+  const products = await listAllProducts();
 
   return (
     <>
@@ -38,13 +33,12 @@ export default async function HomePage() {
       <h1 className="sr-only">{env.siteName}: moda y calzado online en Perú</h1>
 
       <HeroCarousel slides={heroSlides} />
-      <CategoryTiles categories={categories} images={categoryImages} />
+      <CampaignStrip campaigns={mockCampaigns} />
       <ProductTabsRail
         title="Lo más buscado"
         tabs={productTabs}
         products={products}
       />
-      <CampaignStrip campaigns={mockCampaigns} />
       <ServiceHighlights items={serviceHighlights} />
       <NewsletterSignup />
     </>

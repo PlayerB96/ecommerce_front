@@ -4,8 +4,10 @@
  */
 export const brand = {
   name: "La Número 1",
-  /** Único logo oficial del storefront — no usar otras variantes. */
-  logoSrc: "/brand/logo.png" as const,
+  /** Logo por defecto (blanco, para header transparente). */
+  logoSrc: "/brand/logo-white.png" as const,
+  logoWhiteSrc: "/brand/logo-white.png" as const,
+  logoDarkSrc: "/brand/logo-dark.png" as const,
   colors: {
     white: "#FFFFFF",
     black: "#000000",

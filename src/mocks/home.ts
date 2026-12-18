@@ -38,39 +38,8 @@ export type HeroSlide = {
       subtitle: "Prendas, calzado y accesorios. Precios en soles y compra segura.",
       ctaLabel: "Ver novedades",
       href: "/",
-      imageUrl:
-        "https://www.lanumero1.com.pe/cdn/shop/files/Nuevo-estilo-banners-web-diciembre_jpg.jpg",
+      imageUrl: "/home/hero-banner.jpg",
       imageAlt: "Selección de moda de la nueva temporada",
-    },
-    {
-      id: "hero-envio",
-      title: "Compra online con envío a todo el Perú",
-      subtitle: "Prendas, calzado y accesorios. Precios en soles y compra segura.",
-      ctaLabel: "Ver novedades",
-      href: "/categoria/mujer",
-      imageUrl:
-        "https://images.unsplash.com/photo-1445205170230-053b83016050?w=1600&q=80",
-      imageAlt: "Selección de moda de la nueva temporada",
-    },
-    {
-      id: "hero-hombre",
-      title: "Básicos para todos los días",
-      subtitle: "Polos y camisas cómodos, fáciles de combinar.",
-      ctaLabel: "Ver Hombre",
-      href: "/categoria/hombre",
-      imageUrl:
-        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1600&q=80",
-      imageAlt: "Polo de algodón blanco clásico",
-    },
-    {
-      id: "hero-mujer",
-      title: "Looks livianos para la temporada",
-      subtitle: "Vestidos y blusas de caída suave.",
-      ctaLabel: "Ver Mujer",
-      href: "/categoria/mujer",
-      imageUrl:
-        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1600&q=80",
-      imageAlt: "Vestido midi floral",
     },
   ];
   
