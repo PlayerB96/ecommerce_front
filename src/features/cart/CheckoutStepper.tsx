@@ -1,11 +1,25 @@
+"use client";
+
+import {
+  Check,
+  CreditCard,
+  Mail,
+  ShoppingCart,
+  Truck,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 
-const steps = [
-  { n: 1, label: "Carrito", href: "/carrito" },
-  { n: 2, label: "Correo", href: "/checkout" },
-  { n: 3, label: "Entrega", href: "/checkout" },
-  { n: 4, label: "Pago", href: "/checkout" },
-] as const;
+const steps: {
+  n: 1 | 2 | 3 | 4;
+  label: string;
+  Icon: LucideIcon;
+}[] = [
+  { n: 1, label: "Carrito", Icon: ShoppingCart },
+  { n: 2, label: "Correo", Icon: Mail },
+  { n: 3, label: "Entrega", Icon: Truck },
+  { n: 4, label: "Pago", Icon: CreditCard },
+];
 
 type CheckoutStepperProps = {
   /** Paso activo 1–4 */
@@ -18,21 +32,28 @@ export function CheckoutStepper({ current }: CheckoutStepperProps) {
       {steps.map((step, i) => {
         const active = step.n === current;
         const done = step.n < current;
+        const { Icon } = step;
+
         const content = (
-          <span className="flex items-center gap-2">
+          <span className="group flex items-center gap-2.5">
             <span
-              className={`flex h-8 w-8 items-center justify-center rounded-full font-sans text-sm font-semibold ${
+              className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-105 ${
                 active
-                  ? "bg-brand-orange text-brand-black"
+                  ? "ln1-step-ring-active bg-brand-orange text-brand-white"
                   : done
                     ? "bg-brand-cyan text-brand-white"
-                    : "bg-brand-black/10 text-brand-black/50"
+                    : "bg-brand-black/[0.06] text-brand-black/45"
               }`}
+              aria-hidden
             >
-              {done ? "✓" : step.n}
+              {done ? (
+                <Check className="h-4 w-4" strokeWidth={2.5} />
+              ) : (
+                <Icon className="h-4 w-4" strokeWidth={active ? 2.35 : 1.75} />
+              )}
             </span>
             <span
-              className={`font-sans text-xs font-medium uppercase tracking-wide sm:text-sm ${
+              className={`font-sans text-xs font-medium uppercase tracking-wide transition-colors duration-300 sm:text-sm ${
                 active
                   ? "text-brand-black"
                   : done
@@ -45,20 +66,32 @@ export function CheckoutStepper({ current }: CheckoutStepperProps) {
           </span>
         );
 
+        const canLink = step.n === 1 || (done && step.n <= 2);
+
         return (
           <li key={step.n} className="flex items-center gap-2 sm:gap-4">
-            {step.n === 1 || (step.n < current && step.n <= 2) ? (
+            {canLink ? (
               <Link
                 href={step.n === 1 ? "/carrito" : "/checkout"}
                 className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+                aria-current={active ? "step" : undefined}
               >
                 {content}
               </Link>
             ) : (
-              content
+              <span aria-current={active ? "step" : undefined}>{content}</span>
             )}
             {i < steps.length - 1 ? (
-              <span className="hidden h-px w-8 bg-brand-black/15 sm:block" aria-hidden />
+              <span
+                className="relative hidden h-0.5 w-8 overflow-hidden rounded-full bg-brand-black/10 sm:block"
+                aria-hidden
+              >
+                <span
+                  className={`absolute inset-y-0 left-0 rounded-full bg-brand-cyan transition-all duration-500 ease-out ${
+                    step.n < current ? "w-full" : "w-0"
+                  }`}
+                />
+              </span>
             ) : null}
           </li>
         );

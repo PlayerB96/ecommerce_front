@@ -39,3 +39,24 @@ body {
   color: var(--brand-black);
   font-family: var(--font-brand-sans), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Stepper checkout — pulse solo en el fondo del paso activo */
+@keyframes ln1-step-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(248 128 40 / 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgb(248 128 40 / 0);
+  }
+}
+
+.ln1-step-ring-active {
+  animation: ln1-step-ring 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ln1-step-ring-active {
+    animation: none;
+  }
+}
